@@ -1,59 +1,64 @@
-import os
+from collections.abc import Mapping
+from typing import Any
+
 import requests
 
-from dotenv import load_dotenv
+from config.settings import settings
 
-load_dotenv()
+
+class DataAPIError(RuntimeError):
+    """Raised when the analytics API request or response is invalid."""
 
 
 class DataAPIClient:
 
-    def __init__(self):
-        self.base_url = os.getenv(
-            "DATA_API_URL",
-            "http://localhost:3000"
-        ).rstrip("/")
-
-        self.schema = os.getenv(
-            "DATA_API_SCHEMA",
-            "analytics"
-        )
-
-        self.api_key = os.getenv("DATA_API_KEY")
-
+    def __init__(self) -> None:
+        self.base_url = str(settings.data_api_url).rstrip("/")
         self.session = requests.Session()
-
         self.session.headers.update({
-            "Accept-Profile": self.schema,
-            "Content-Profile": self.schema,
-            "Accept": "application/json"
+            "Accept-Profile": settings.data_api_schema,
+            "Content-Profile": settings.data_api_schema,
+            "Accept": "application/json",
         })
 
-        if self.api_key:
+        if settings.data_api_key:
+            api_key = settings.data_api_key.get_secret_value()
             self.session.headers.update({
-                "Authorization": f"Bearer {self.api_key}",
-                "apikey": self.api_key
+                "Authorization": f"Bearer {api_key}",
+                "apikey": api_key,
             })
 
-    def get(self, table, params=None):
-
-        url = f"{self.base_url}/{table}"
-
+    def get(
+        self,
+        table: str,
+        params: Mapping[str, str | int | float] | None = None,
+        *,
+        timeout: float | None = None,
+    ) -> list[dict[str, Any]]:
         try:
             response = self.session.get(
-                url,
+                f"{self.base_url}/{table}",
                 params=params or {},
-                timeout=20
+                timeout=(
+                    settings.data_api_timeout_seconds
+                    if timeout is None
+                    else timeout
+                ),
             )
-
             response.raise_for_status()
-
-            return response.json()
-
-        except requests.RequestException as error:
-            raise RuntimeError(
-                f"Data API error on {table}: {error}"
+            rows = response.json()
+        except (requests.RequestException, ValueError) as error:
+            raise DataAPIError(
+                f"Analytics API request failed for {table}."
             ) from error
+
+        if not isinstance(rows, list) or any(
+            not isinstance(row, dict) for row in rows
+        ):
+            raise DataAPIError(
+                f"Analytics API returned an invalid response for {table}."
+            )
+        return rows
 
 
 data_api = DataAPIClient()

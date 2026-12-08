@@ -26,17 +26,18 @@ def _normalize_filter(value: Any) -> str | None:
 _FilterInput = Annotated[str | None, BeforeValidator(_normalize_filter)]
 
 
-@tool
-def get_available_categories() -> list[str]:
-    """List the eBay categories present in the loaded analytics data."""
-
+def load_available_categories(
+    timeout: float | None = None,
+) -> list[str]:
     rows = data_api.get(
         "mart_category_performance",
         params={
             "select": "category",
             "source": "eq.ebay",
+            "order": "category.asc",
             "limit": 1000,
         },
+        timeout=timeout,
     )
     return sorted(
         {
@@ -46,6 +47,13 @@ def get_available_categories() -> list[str]:
         },
         key=str.casefold,
     )
+
+
+@tool
+def get_available_categories() -> list[str]:
+    """List the eBay categories present in the loaded analytics data."""
+
+    return load_available_categories()
 
 
 @tool

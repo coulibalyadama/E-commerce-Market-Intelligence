@@ -28,8 +28,10 @@ class AvailableCategoryToolTests(unittest.TestCase):
             params={
                 "select": "category",
                 "source": "eq.ebay",
+                "order": "category.asc",
                 "limit": 1000,
             },
+            timeout=None,
         )
 
 

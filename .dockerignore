@@ -4,4 +4,6 @@
 *.py[cod]
 .env
 .env.*
+config/.env
+config/.env.*
 logs/

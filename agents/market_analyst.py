@@ -1,3 +1,4 @@
+import httpx
 from langchain.agents import create_agent
 
 from agents.llm import get_llm
@@ -20,12 +21,26 @@ _market_analyst = create_agent(
 )
 
 
+class MarketAnalystUnavailableError(RuntimeError):
+    """Raised when the local LLM cannot be reached."""
+
+
+class MarketAnalystResponseError(RuntimeError):
+    """Raised when the agent returns no usable final answer."""
+
+
 def ask_agent(question: str) -> str:
     """Return the Market Analyst's final answer after any tool calls."""
 
-    messages = _market_analyst.invoke({
-        "messages": [{"role": "user", "content": question}]
-    }).get("messages", [])
+    try:
+        messages = _market_analyst.invoke({
+            "messages": [{"role": "user", "content": question}]
+        }).get("messages", [])
+    except httpx.HTTPError as error:
+        raise MarketAnalystUnavailableError(
+            "The local Market Analyst service is unavailable."
+        ) from error
+
     for message in reversed(messages):
         if (
             getattr(message, "type", None) == "ai"
@@ -34,4 +49,6 @@ def ask_agent(question: str) -> str:
             answer = message.content
             if isinstance(answer, str) and answer.strip():
                 return answer.strip()
-    raise RuntimeError("The Market Analyst did not return a text answer.")
+    raise MarketAnalystResponseError(
+        "The Market Analyst did not return a text answer."
+    )

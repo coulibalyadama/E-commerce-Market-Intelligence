@@ -4,13 +4,14 @@ import requests
 import time
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 
 from dotenv import load_dotenv
 
 from .base_connector import BaseConnector
 
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[2] / "config" / ".env")
 
 
 class EbayConnector(BaseConnector):

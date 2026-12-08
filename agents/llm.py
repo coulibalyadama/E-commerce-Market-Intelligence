@@ -1,14 +1,14 @@
-import os
-
 from langchain_ollama import ChatOllama
+
+
+from config.settings import settings
+
 
 def get_llm():
     return ChatOllama(
-        model=os.getenv("OLLAMA_MODEL", "llama3.2:3b"),
-        base_url=os.getenv(
-            "OLLAMA_BASE_URL",
-            "http://localhost:11434"
-        ),
+        model=settings.ollama_model,
+        base_url=str(settings.ollama_base_url).rstrip("/"),
         temperature=0,
         num_ctx=4096,
+        client_kwargs={"timeout": settings.ollama_timeout_seconds},
     )
