@@ -1,0 +1,35 @@
+
+version: 2
+
+models:
+  - name: stg_product_observations
+    description: "Cleaned eBay listing observations"
+    columns:
+      - name: source
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['ebay']
+
+      - name: product_id
+        data_tests:
+          - not_null
+
+      - name: price
+        data_tests:
+          - not_null
+
+  - name: mart_category_performance
+    description: "Product price statistics by category and source"
+    columns:
+      - name: source
+        data_tests:
+          - not_null
+
+      - name: category
+        data_tests:
+          - not_null
+
+      - name: currency
+        data_tests:
+          - not_null

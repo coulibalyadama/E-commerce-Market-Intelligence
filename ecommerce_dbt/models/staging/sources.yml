@@ -1,0 +1,30 @@
+
+version: 2
+
+sources:
+  - name: postgres
+    description: "PostgreSQL database containing raw eBay listing observations"
+    schema: public
+
+    tables:
+      - name: product_observations
+        description: "eBay listing observations"
+
+        columns:
+          - name: id
+            description: "Unique database identifier"
+
+          - name: source
+            description: "Origin of the product data"
+
+          - name: product_id
+            description: "Product identifier in the original source"
+
+          - name: price
+            description: "Observed product price"
+
+          - name: currency
+            description: "Currency of the observed price"
+
+          - name: observed_at
+            description: "Timestamp of the observation"

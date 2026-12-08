@@ -1,0 +1,19 @@
+[project]
+name = "market-insights"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "altair>=5.0.0",
+    "fastapi>=0.165.2",
+    "greenlet<3.2.5",
+    "langchain>=1.5.2",
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.2.25",
+    "psycopg2-binary>=2.9.13",
+    "python-dotenv>=1.2.4",
+    "requests>=2.32.5",
+    "streamlit>=1.68.0",
+    "uvicorn>=0.56.0",
+]

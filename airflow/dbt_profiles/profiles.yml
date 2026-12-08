@@ -1,0 +1,12 @@
+ecommerce_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: ecommerce_user
+      password: ecommerce_password
+      port: 5432
+      dbname: ecommerce_db
+      schema: analytics
+      threads: 4
