@@ -18,7 +18,7 @@ class EbayConnector(BaseConnector):
 
     BASE_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
     PAGE_SIZE = 200
-    MAX_RESULTS = 600
+    MAX_RESULTS = 10000
     MAX_RETRIES = 3
     MAX_RETRY_DELAY_SECONDS = 30
 

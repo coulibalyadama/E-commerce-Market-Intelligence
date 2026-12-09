@@ -1,10 +1,10 @@
-# E-commerce Market Intelligence
+# Agentic Data Intelligence Platform for e-commerce
 
 An e-commerce analytics platform built around active eBay listings. It collects listing observations, stores them in PostgreSQL, transforms them with dbt, and makes them available through a Streamlit dashboard and a conversational agent.
 
 ## Features
 
-- eBay ingestion capped at 600 listings per run.
+- Ingestion of data from eBay's API.
 - Category analytics, including product and observation counts, average price, minimum, and maximum.
 - Price variation tracking and price distribution analysis.
 - Airflow orchestration for extraction, loading, dbt transformations, and tests.
